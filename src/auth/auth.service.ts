@@ -17,7 +17,7 @@ export class AuthService {
     private config: ConfigService,
   ) {}
 
-  async register(username: string, password: string) {
+async register(username: string, password: string) {
     const exists = await this.userService.findByUsername(username);
     if (exists) throw new ConflictException('User alredy exists');
 
